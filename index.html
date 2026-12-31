@@ -370,7 +370,7 @@ const seed=[
 {id:'s9',name:'Beyaz sneaker',category:'shoes',color:'Beyaz',hex:'#f4f1e9',season:'Tüm mevsimler',style:'Casual',emoji:'👟',photo:'https://image.hm.com/assets/hm/1b/35/1b35fc7332fdc8f7e57d113986cd8a8547bdbdaf.jpg?imwidth=900',source:'https://www2.hm.com/en_hk/productpage.1103902002.html'},
 {id:'s10',name:'Siyah bot',category:'shoes',color:'Siyah',hex:'#292929',season:'Sonbahar',style:'Classic',emoji:'🥾',photo:'https://images.unsplash.com/photo-1652168933207-a4284e52ca21?auto=format&fit=crop&w=700&q=80',source:'https://unsplash.com/photos/a-pair-of-black-boots-NVXLumijg5A'}
 ];
-let items=JSON.parse(localStorage.getItem('sm_items')||'null');
+function storageGet(k){try{return window.storageGet(k)}catch(e){return null}}function storageSet(k,v){try{window.storageSet(k,v);return true}catch(e){return false}}let items;try{items=JSON.parse(storageGet('sm_items')||'null')}catch(e){items=null}
 if(!items){items=seed.map(x=>({...x}));localStorage.setItem('sm_items',JSON.stringify(items))}
 else{for(const s of seed){let existing=items.find(x=>x.id===s.id||x.name.toLocaleLowerCase('tr')===s.name.toLocaleLowerCase('tr'));if(!existing)items.push({...s});else{if(existing.id&&String(existing.id).startsWith('s')&&(!existing.photo||String(existing.photo).includes('images.unsplash.com')||String(existing.source||'').includes('unsplash.com'))){existing.photo=s.photo;existing.source=s.source}}}localStorage.setItem('sm_items',JSON.stringify(items))}
 let photoData='',photoDetectedHex='',photoDetectedPalette=[],activeFilter='Tümü';
