@@ -370,13 +370,13 @@ const seed=[
 {id:'s9',name:'Beyaz sneaker',category:'shoes',color:'Beyaz',hex:'#f4f1e9',season:'Tüm mevsimler',style:'Casual',emoji:'👟',photo:'https://image.hm.com/assets/hm/1b/35/1b35fc7332fdc8f7e57d113986cd8a8547bdbdaf.jpg?imwidth=900',source:'https://www2.hm.com/en_hk/productpage.1103902002.html'},
 {id:'s10',name:'Siyah bot',category:'shoes',color:'Siyah',hex:'#292929',season:'Sonbahar',style:'Classic',emoji:'🥾',photo:'https://images.unsplash.com/photo-1652168933207-a4284e52ca21?auto=format&fit=crop&w=700&q=80',source:'https://unsplash.com/photos/a-pair-of-black-boots-NVXLumijg5A'}
 ];
-function storageGet(k){try{return window.storageGet(k)}catch(e){return null}}function storageSet(k,v){try{window.storageSet(k,v);return true}catch(e){return false}}let items;try{items=JSON.parse(storageGet('sm_items')||'null')}catch(e){items=null}
-if(!items){items=seed.map(x=>({...x}));localStorage.setItem('sm_items',JSON.stringify(items))}
-else{for(const s of seed){let existing=items.find(x=>x.id===s.id||x.name.toLocaleLowerCase('tr')===s.name.toLocaleLowerCase('tr'));if(!existing)items.push({...s});else{if(existing.id&&String(existing.id).startsWith('s')&&(!existing.photo||String(existing.photo).includes('images.unsplash.com')||String(existing.source||'').includes('unsplash.com'))){existing.photo=s.photo;existing.source=s.source}}}localStorage.setItem('sm_items',JSON.stringify(items))}
+function storageGet(k){try{return window.localStorage.getItem(k)}catch(e){return null}}function storageSet(k,v){try{window.localStorage.setItem(k,v);return true}catch(e){return false}}let items;try{items=JSON.parse(storageGet('sm_items')||'null')}catch(e){items=null}
+if(!items){items=seed.map(x=>({...x}));storageSet('sm_items',JSON.stringify(items))}
+else{for(const s of seed){let existing=items.find(x=>x.id===s.id||x.name.toLocaleLowerCase('tr')===s.name.toLocaleLowerCase('tr'));if(!existing)items.push({...s});else{if(existing.id&&String(existing.id).startsWith('s')&&(!existing.photo||String(existing.photo).includes('images.unsplash.com')||String(existing.source||'').includes('unsplash.com'))){existing.photo=s.photo;existing.source=s.source}}}storageSet('sm_items',JSON.stringify(items))}
 let photoData='',photoDetectedHex='',photoDetectedPalette=[],activeFilter='Tümü';
 const catLabel={top:'Üst giyim',bottom:'Alt giyim',dress:'Elbise',shoes:'Ayakkabı',outer:'Dış giyim',accessory:'Aksesuar'};
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function persist(){try{localStorage.setItem('sm_items',JSON.stringify(items));render();recommend(false);return true}catch(e){toast('Depolama alanı dolu. Daha küçük bir fotoğraf seç.');return false}}
+function persist(){try{storageSet('sm_items',JSON.stringify(items));render();recommend(false);return true}catch(e){toast('Depolama alanı dolu. Daha küçük bir fotoğraf seç.');return false}}
 function toast(t){let e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2100)}
 function visual(x){return '<div class="visual" data-item-id="'+esc(x.id)+'"><div class="garment">'+(x.photo?'<img src="'+x.photo+'" alt="'+esc(x.name)+'" loading="lazy">':(x.emoji||({top:'👚',bottom:'👖',dress:'👗',shoes:'👟',outer:'🧥',accessory:'👜'}[x.category]||'👚')) )+'</div><i class="swatch" style="background:'+(x.hex||'#aaa')+'"></i><button type="button" class="del" data-delete-id="'+esc(x.id)+'" aria-label="'+esc(x.name)+' parçasını sil" title="'+esc(x.name)+' parçasını sil"><span aria-hidden="true">×</span></button></div>'}
 function card(x){return '<article class="item" data-item-id="'+esc(x.id)+'">'+visual(x)+'<div class="info"><div class="item-info-head"><div class="item-title"><b>'+esc(x.name)+'</b><small>'+esc(x.color||'Renk belirtilmedi')+' · '+esc(catLabel[x.category]||x.category)+'</small></div></div>'+(x.source?'<a class="photo-credit" href="'+x.source+'" target="_blank" rel="noopener">Görsel kaynağı ↗</a>':'')+'</div></article>'}
@@ -468,7 +468,7 @@ function outfitScore(xs,occasion,mood){
  let parts={renk:0,stil:0,mevsim:0,ortam:0,tercih:0,parca:0}, groups=xs.map(x=>colorGroup(x.color)), temp=Number.isFinite(window.currentTemp)?window.currentTemp:null;
  // Score real extracted garment colors instead of broad text labels alone.
  parts.renk=colorHarmonyScore(xs);
- const prefStyle=localStorage.getItem('sm_style')||'Minimal';
+ const prefStyle=storageGet('sm_style')||'Minimal';
  const wanted=mood==='Tercihlerime göre'?prefStyle:mood;
  const styleMatches=xs.filter(x=>x.style===wanted).length;
  const styleAffinity=xs.length?styleMatches/xs.length:0;
@@ -485,14 +485,14 @@ function outfitScore(xs,occasion,mood){
  };
  const matches=xs.filter(x=>(rules[occasion]||rules['Günlük'])(x)).length;
  parts.ortam=Math.round(15*matches/Math.max(1,xs.length));
- const colors=norm(localStorage.getItem('sm_colors')||'').split(/[,،]/).map(x=>x.trim()).filter(Boolean);
+ const colors=norm(storageGet('sm_colors')||'').split(/[,،]/).map(x=>x.trim()).filter(Boolean);
  const hits=xs.filter(x=>colors.some(c=>norm(x.color).includes(c))).length;
  parts.tercih=colors.length?Math.round(10*hits/Math.max(1,xs.length)):7;
  const cats=new Set(xs.map(x=>x.category));
  const complete=cats.has('dress')&&cats.has('shoes') || cats.has('top')&&cats.has('bottom')&&cats.has('shoes');
  parts.parca=complete?10:cats.has('top')&&cats.has('bottom')?7:4;
  // Apply the selected priority as a live modifier rather than a static label.
- const priority=localStorage.getItem('sm_priority')||'Rahatlık';
+ const priority=storageGet('sm_priority')||'Rahatlık';
  let modifier=0;
  if(priority==='Rahatlık'&&xs.some(x=>['Casual','Sporty'].includes(x.style)))modifier=3;
  if(priority==='Şıklık'&&xs.some(x=>['Elegant','Classic'].includes(x.style)))modifier=3;
@@ -511,7 +511,7 @@ function recommend(openPage=true){
  document.getElementById('looksList').innerHTML=html||'<div class="empty">Kombin oluşturmak için gardırobunda en az bir üst, bir alt ve bir ayakkabı olmalı.</div>';
  if(openPage)showPage('looks');
 }
-function savePrefs(){localStorage.setItem('sm_style',document.getElementById('stylePref').value);localStorage.setItem('sm_colors',document.getElementById('colorPref').value);localStorage.setItem('sm_priority',document.getElementById('priority').value);toast('Stil tercihlerin kaydedildi');recommend(false)}
+function savePrefs(){storageSet('sm_style',document.getElementById('stylePref').value);storageSet('sm_colors',document.getElementById('colorPref').value);storageSet('sm_priority',document.getElementById('priority').value);toast('Stil tercihlerin kaydedildi');recommend(false)}
 
 async function shareOutfit(index){
  const o=(window.currentOutfits||[])[index];if(!o)return;
@@ -535,5 +535,5 @@ function showSharedOutfit(){
 const izmir={lat:38.4237,lon:27.1428};
 function weatherText(code){if(code===0)return ['☀️','Açık'];if(code<=2)return ['🌤️','Az bulutlu'];if(code===3)return ['☁️','Kapalı'];if(code<50)return ['🌫️','Sisli'];if(code<60)return ['🌦️','Çisenti'];if(code<70)return ['🌧️','Yağmurlu'];if(code<80)return ['🌨️','Karlı'];if(code<90)return ['🌧️','Sağanak'];return ['⛈️','Fırtınalı']}
 async function loadWeather(){let dsc=document.getElementById('wxdesc');dsc.textContent='İzmir verisi güncelleniyor…';try{let url='https://api.open-meteo.com/v1/forecast?latitude='+izmir.lat+'&longitude='+izmir.lon+'&current=temperature_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,relative_humidity_2m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FIstanbul';let res=await fetch(url,{cache:'no-store'});if(!res.ok)throw Error('weather');let d=await res.json(),c=d.current,w=weatherText(c.weather_code);document.getElementById('wxicon').textContent=w[0];document.getElementById('wxcity').textContent='İzmir · Canlı hava';document.getElementById('temp').textContent=Math.round(c.temperature_2m)+'°';window.currentTemp=c.temperature_2m;recommend(false);dsc.textContent=w[1]+' · Hissedilen '+Math.round(c.apparent_temperature)+'° · Rüzgâr '+Math.round(c.wind_speed_10m)+' km/sa';let stamp=new Date(c.time).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});document.getElementById('wxcity').textContent='İzmir · '+stamp+' güncellemesi';}catch(e){dsc.textContent='Hava durumu alınamadı. Yeniden deneyin.'}}
-render();loadWeather();setInterval(loadWeather,15*60*1000);document.getElementById('occasion').addEventListener('change',()=>recommend(false));document.getElementById('lookMood').addEventListener('change',()=>recommend(false));document.getElementById('stylePref').addEventListener('change',()=>{localStorage.setItem('sm_style',document.getElementById('stylePref').value);recommend(false)});document.getElementById('colorPref').addEventListener('input',()=>{localStorage.setItem('sm_colors',document.getElementById('colorPref').value);recommend(false)});document.getElementById('priority').addEventListener('change',()=>{localStorage.setItem('sm_priority',document.getElementById('priority').value);recommend(false)});document.getElementById('occasion').addEventListener('input',()=>recommend(false));document.getElementById('lookMood').addEventListener('input',()=>recommend(false));window.addEventListener('storage',e=>{if(e.key==='sm_items'||e.key==='sm_style'||e.key==='sm_colors'||e.key==='sm_priority'){items=JSON.parse(localStorage.getItem('sm_items')||'[]');render();recommend(false)}});showSharedOutfit();document.getElementById('stylePref').value=localStorage.getItem('sm_style')||'Minimal';document.getElementById('colorPref').value=localStorage.getItem('sm_colors')||'';document.getElementById('priority').value=localStorage.getItem('sm_priority')||'Rahatlık';recommend(false);
+render();loadWeather();setInterval(loadWeather,15*60*1000);document.getElementById('occasion').addEventListener('change',()=>recommend(false));document.getElementById('lookMood').addEventListener('change',()=>recommend(false));document.getElementById('stylePref').addEventListener('change',()=>{storageSet('sm_style',document.getElementById('stylePref').value);recommend(false)});document.getElementById('colorPref').addEventListener('input',()=>{storageSet('sm_colors',document.getElementById('colorPref').value);recommend(false)});document.getElementById('priority').addEventListener('change',()=>{storageSet('sm_priority',document.getElementById('priority').value);recommend(false)});document.getElementById('occasion').addEventListener('input',()=>recommend(false));document.getElementById('lookMood').addEventListener('input',()=>recommend(false));window.addEventListener('storage',e=>{if(e.key==='sm_items'||e.key==='sm_style'||e.key==='sm_colors'||e.key==='sm_priority'){items=JSON.parse(storageGet('sm_items')||'[]');render();recommend(false)}});showSharedOutfit();document.getElementById('stylePref').value=storageGet('sm_style')||'Minimal';document.getElementById('colorPref').value=storageGet('sm_colors')||'';document.getElementById('priority').value=storageGet('sm_priority')||'Rahatlık';recommend(false);
 </script></body></html>
