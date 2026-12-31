@@ -1,0 +1,471 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7f5f0"><title>StyleMate | Kişisel Stil Asistanın</title>
+<style>
+:root{--bg:#f7f5f0;--paper:#fffefa;--ink:#282a24;--muted:#85877d;--line:#e9e6dd;--olive:#68745a;--soft:#e9eddf;--rose:#ead7d0}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.app{max-width:480px;margin:auto;min-height:100vh;padding-bottom:92px}button,input,select{font:inherit}button{cursor:pointer}header{padding:22px;display:flex;justify-content:space-between;align-items:center}.brand{font:28px Georgia,serif;letter-spacing:-1px}.brand span{color:var(--olive)}.tag,.eyebrow{font-size:10px;letter-spacing:1.6px;color:var(--olive);font-weight:700;text-transform:uppercase}.avatar{width:38px;height:38px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--olive);font-weight:700}.page{display:none}.page.active{display:block}.intro{padding:10px 22px 20px}.intro h1{font:34px/1.08 Georgia,serif;margin:9px 0}.intro p{font-size:13px;color:var(--muted);margin:0}.weather{margin:0 18px 20px;padding:16px 17px;border-radius:20px;background:var(--soft);display:flex;justify-content:space-between;align-items:center}.weatherL{display:flex;align-items:center;gap:12px}.weatherIcon{font-size:32px}.weather small{display:block;color:#747b68;font-size:11px;margin:3px 0}.weather strong{font-size:27px;font-weight:600}.weather button,.ghost{border:0;background:#ffffffb8;border-radius:18px;padding:9px 12px;color:#59654c;font-size:11px}.hero{margin:0 18px 22px;padding:20px;border-radius:22px;background:#dfe4d5;position:relative;overflow:hidden}.hero:after{content:"✳";position:absolute;right:5px;top:-10px;font-size:130px;color:#ffffff55}.hero h2{font:27px/1.1 Georgia,serif;margin:9px 0;max-width:240px}.hero p{font-size:12px;line-height:1.5;color:#68715d;max-width:240px}.primary{border:0;background:var(--ink);color:white;border-radius:22px;padding:12px 16px;font-size:12px;font-weight:650;position:relative;z-index:1}.section{padding:0 18px;margin:22px 0}.head{display:f... [line truncated, 6312 bytes total]
+/* Style intelligence + photo workflow */
+.photo-credit{display:inline-block;margin-top:5px;color:var(--olive);font-size:10px;text-decoration:none}.add-inline{width:100%;margin:4px 0 14px}.preview{display:none;width:100%;max-height:190px;object-fit:contain;border-radius:14px;margin-top:10px;background:#f2f0e9}.lookcontrols{margin:0 18px 18px;padding:16px;background:var(--paper);border:1px solid var(--line);border-radius:18px}.lookcontrols .field{margin-bottom:10px}.lookcontrols .save{width:100%;margin-top:4px}.lookscore{font-size:10px;color:var(--olive);font-weight:700;letter-spacing:.7px}.lookpiece img{width:100%;height:76px;object-fit:cover;border-radius:10px}.lookpiece span{display:block;font-size:27px}.lookpiece small{display:block;margin-top:5px}.ai-note{font-size:10px;line-height:1.5;color:var(--muted);margin:12px 2px 0}
+
+/* StyleMate visual polish pass */
+:root{--bg:#f4f2ec;--paper:#fff;--ink:#24271f;--muted:#85877e;--line:#e9e6dd;--olive:#667653;--soft:#e8ecdf;--accent:#d9b7a8;--shadow:0 12px 32px rgba(45,48,37,.08)}
+body{background:radial-gradient(ellipse at 15% 0%,#eeeee4 0,transparent 34%),var(--bg);letter-spacing:.05px}
+.app{max-width:520px;padding-bottom:112px}
+header{padding:22px 22px 18px}
+.brand{font-size:31px;letter-spacing:-1.4px}
+.avatar{box-shadow:inset 0 0 0 1px #dce2d2;background:linear-gradient(145deg,#eef1e8,#dce3d2)}
+.intro{padding:12px 22px 22px}
+.intro h1{font-size:38px;letter-spacing:-1.2px;line-height:1.04}
+.intro p{font-size:13px;line-height:1.6}
+.weather{margin:0 18px 18px;padding:17px 18px;border:1px solid #dfe4d5;box-shadow:var(--shadow);background:linear-gradient(125deg,#e9eee1,#f4f4eb)}
+.weather button,.ghost{border:1px solid #e2e5d9;background:#fff;color:#536047;border-radius:14px;padding:10px 13px;font-weight:700;box-shadow:0 3px 10px #30391a0b}
+.hero{margin:0 18px 25px;padding:24px 22px;border-radius:26px;background:linear-gradient(130deg,#dfe6d5 0%,#edf0e6 55%,#e8ded5 100%);box-shadow:var(--shadow);border:1px solid #e1e5d9}
+.hero:after{right:5px;top:0;font-size:145px;color:#ffffff66}
+.hero h2{font-size:30px;letter-spacing:-.6px;max-width:270px}
+.hero p{font-size:13px;line-height:1.65;max-width:270px}
+.primary,.save{border:0;background:linear-gradient(135deg,#2b3027,#48523d);color:#fff;border-radius:15px;padding:13px 18px;font-size:12px;font-weight:750;box-shadow:0 7px 16px rgba(35,42,29,.16);transition:transform .18s,box-shadow .18s}
+.primary:active,.save:active,.tile:active,.nav button:active{transform:scale(.97)}
+.section{padding:0 18px;margin:25px 0}
+.head{align-items:center;margin-bottom:13px}
+.head h2{font:24px Georgia,serif;letter-spacing:-.4px}
+.tiles{gap:10px}
+.tile{border:1px solid #e9e6dd!important;border-radius:19px!important;background:linear-gradient(150deg,#fff,#f7f6f0)!important;box-shadow:0 7px 20px rgba(40,43,33,.055);padding:15px 12px!important;min-height:112px}
+.tile span{display:block;margin-bottom:8px}
+.grid{gap:13px}
+.item{overflow:hidden;border:1px solid #e9e6df!important;border-radius:19px!important;background:#fff!important;box-shadow:0 8px 22px rgba(40,43,33,.055)}
+.visual{background:linear-gradient(145deg,#faf9f5,#f0eee7)!important;padding:8px!important}
+.garment{background:#f8f7f2!important;border-radius:13px!important;overflow:hidden!important}
+.info{padding:11px 12px 13px!important}
+.info b{font-size:13px}
+.info small{line-height:1.45}
+.photo-credit{font-weight:650}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters button{white-space:nowrap;border:1px solid #e4e2d9;background:#fff;border-radius:999px;padding:9px 13px;color:#6e7168;font-size:11px;font-weight:700;box-shadow:0 3px 10px #00000008}
+.filters button.sel{background:#30382b;color:#fff;border-color:#30382b}
+.add-inline{margin:7px 0 15px!important;border-radius:15px!important}
+.fab{border:0!important;box-shadow:0 9px 22px rgba(32,39,28,.25)!important}
+.lookcontrols{border:1px solid #e8e5dc;border-radius:22px;box-shadow:var(--shadow);padding:18px}
+.look{border:1px solid #e8e5dc!important;border-radius:22px!important;background:#fff!important;box-shadow:var(--shadow);padding:17px!important;margin-bottom:15px}
+.look h3{font:23px Georgia,serif}
+.lookpiece img{height:92px;object-fit:contain!important;background:#f7f6f1;padding:5px}
+.lookpiece{border:1px solid #eeece5;border-radius:13px;padding:7px;background:#fbfaf7}
+.field label{display:block;font-size:11px;font-weight:750;color:#62675b;margin:0 0 7px}
+.field input,.field select,.upload{border:1px solid #e6e3da!important;border-radius:13px!important;background:#fff!important;padding:12px!important}
+.nav{position:fixed!important;z-index:20;left:50%!important;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom))!important;width:min(484px,calc(100% - 24px))!important;padding:8px!important;display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:6px!important;border:1px solid #e7e4da!important;border-radius:22px!important;background:rgba(255,254,250,.94)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 12px 35px rgba(36,39,31,.16)!important}
+.nav button{min-width:0!important;border:1px solid transparent!important;border-radius:15px!important;background:transparent!important;color:#777b70!important;padding:8px 3px 7px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;font-size:10px!important;font-weight:750!important;line-height:1.15!important;white-space:nowrap}
+.nav button span{font-size:19px!important;line-height:1.1!important}
+.nav button.active{background:linear-gradient(145deg,#e8eddf,#f1f2e9)!important;border-color:#dfe5d5!important;color:#35412d!important;box-shadow:inset 0 1px 0 #fff!important}
+.modal .sheet{border-radius:26px 26px 0 0!important}
+.toast{box-shadow:var(--shadow)}
+@media(min-width:600px){body{padding:18px 0}.app{border-radius:28px;overflow:hidden;box-shadow:0 18px 60px rgba(30,34,25,.09);background:var(--bg)}}
+
+/* Navigation, wardrobe add action and compact outfit packages */
+.app{padding-bottom:124px!important}
+.nav{position:fixed!important;display:flex!important;align-items:stretch!important;justify-content:space-between!important;left:50%!important;right:auto!important;top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 12px)!important;transform:translateX(-50%)!important;width:min(480px,calc(100% - 24px))!important;height:72px!important;padding:7px!important;gap:5px!important;margin:0!important;z-index:1000!important;border:1px solid #e3e5da!important;border-radius:23px!important;background:rgba(255,254,250,.97)!important;box-shadow:0 10px 30px rgba(37,43,30,.17)!important;backdrop-filter:blur(16px)!important;-webkit-backdrop-filter:blur(16px)!important}
+.nav button{all:unset!important;box-sizing:border-box!important;flex:1 1 25%!important;min-width:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;border-radius:16px!important;color:#777c70!important;font-family:inherit!important;font-size:10px!important;font-weight:700!important;line-height:1.1!important;text-align:center!important;white-space:nowrap!important;cursor:pointer!important}
+.nav button span{display:block!important;font-size:19px!important;line-height:1!important}
+.nav button.active{background:linear-gradient(145deg,#e8eddf,#f1f2e9)!important;color:#35412d!important;box-shadow:inset 0 0 0 1px #dce3d2!important}
+.nav button:active{transform:scale(.96)!important}
+.fab{position:fixed!important;z-index:900!important;display:none;right:max(22px,calc((100vw - 480px)/2 + 22px))!important;bottom:calc(env(safe-area-inset-bottom,0px) + 98px)!important;width:58px!important;height:58px!important;border:0!important;border-radius:20px!important;background:linear-gradient(145deg,#30382b,#59694a)!important;color:#fff!important;font-size:30px!important;line-height:1!important;box-shadow:0 9px 24px rgba(35,45,28,.28)!important}
+.fab:active{transform:scale(.94)}
+.lookcontrols{margin:0 18px 16px!important;padding:16px!important;border-radius:20px!important;background:linear-gradient(145deg,#fff,#f8f7f1)!important}
+.lookcontrols .eyebrow{margin-bottom:12px;display:block}
+.lookcontrols .field{margin:0 0 10px!important}
+.lookcontrols .save{width:100%!important}
+.look{display:block!important;width:100%!important;max-width:100%!important;overflow:hidden!important;margin:0 0 14px!important;padding:16px!important;border:1px solid #e8e5dc!important;border-radius:22px!important;background:linear-gradient(145deg,#fff 0%,#fbfaf6 100%)!important;box-shadow:0 9px 24px rgba(42,45,35,.075)!important}
+.looktop{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;margin-bottom:10px!important}
+.looktag{font-size:10px!important;letter-spacing:1.2px!important;text-transform:uppercase!important;font-weight:800!important;color:#73805f!important}
+.lookscore{min-width:62px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;padding:7px 10px!important;border-radius:14px!important;background:#e9eee1!important;color:#45543a!important;line-height:1!important}
+.lookscore b{font-size:19px!important}
+.lookscore small{font-size:8px!important;letter-spacing:.6px!important;margin-top:3px!important}
+.look h3{font:23px/1.12 Georgia,serif!important;letter-spacing:-.3px!important;margin:4px 0 6px!important;color:#292d24!important}
+.look>p{font-size:11px!important;line-height:1.5!important;color:#85877e!important;margin:0 0 13px!important}
+.lookvisual{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important;width:100%!important;align-items:start!important}
+.lookpiece{min-width:0!important;overflow:hidden!important;border:1px solid #ece9e1!important;border-radius:14px!important;padding:6px!important;background:#faf9f5!important;text-align:center!important}
+.lookphoto{width:100%!important;height:104px!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;border-radius:10px!important;background:linear-gradient(145deg,#f4f2ec,#fff)!important}
+.lookphoto img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important;padding:5px!important;border-radius:9px!important}
+.lookphoto span{font-size:30px!important}
+.lookpiece small{display:block!important;min-height:26px!important;margin:7px 1px 1px!important;font-size:9px!important;font-weight:700!important;line-height:1.3!important;color:#51564b!important;overflow-wrap:anywhere!important}
+.lookfoot{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;margin-top:12px!important;padding-top:10px!important;border-top:1px solid #efede7!important;color:#85877e!important;font-size:9px!important}
+.lookfoot span:first-child{white-space:nowrap!important;color:#657352!important;font-weight:750!important}
+#looksList{display:flex!important;flex-direction:column!important;gap:0!important}
+.photo-credit{display:inline-block!important;font-size:10px!important;color:#74815f!important;text-decoration:none!important;margin-top:5px!important}
+@media(max-width:360px){.nav{height:68px!important;padding:6px!important}.nav button{font-size:9px!important}.lookphoto{height:88px!important}.look{padding:13px!important}}
+</style>
+<style id="stylemate-final-layout">
+html,body{margin:0!important;min-height:100%!important;background:#f4f2ec!important}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
+main.app{max-width:520px!important;margin:0 auto!important;min-height:100vh!important;padding-bottom:112px!important}
+main.app>nav.nav{position:fixed!important;display:flex!important;left:50%!important;right:auto!important;top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 12px)!important;transform:translateX(-50%)!important;width:min(480px,calc(100% - 24px))!important;height:72px!important;z-index:9999!important;gap:5px!important;padding:7px!important;border:1px solid #e3e5da!important;border-radius:23px!important;background:rgba(255,254,250,.97)!important;box-shadow:0 10px 30px rgba(37,43,30,.17)!important;backdrop-filter:blur(16px)!important;-webkit-backdrop-filter:blur(16px)!important}
+main.app>nav.nav>button{all:unset!important;box-sizing:border-box!important;flex:1 1 25%!important;min-width:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;border:0!important;border-radius:16px!important;background:transparent!important;color:#777c70!important;font-family:inherit!important;font-size:10px!important;font-weight:750!important;line-height:1.1!important;text-align:center!important;white-space:nowrap!important}
+main.app>nav.nav>button.active{background:linear-gradient(145deg,#e8eddf,#f1f2e9)!important;color:#35412d!important;box-shadow:inset 0 0 0 1px #dce3d2!important}
+main.app>nav.nav>button>span{display:block!important;font-size:20px!important;line-height:1!important}
+#wardrobe .fab{position:fixed!important;right:max(22px,calc((100vw - 480px)/2 + 22px))!important;bottom:calc(env(safe-area-inset-bottom,0px) + 98px)!important;width:58px!important;height:58px!important;border:0!important;border-radius:20px!important;background:linear-gradient(145deg,#30382b,#59694a)!important;color:white!important;font-size:30px!important;box-shadow:0 9px 24px rgba(35,45,28,.28)!important;z-index:900!important}
+#looks .look{display:block!important;width:100%!important;max-width:100%!important;overflow:hidden!important;margin:0 0 14px!important;padding:16px!important;border:1px solid #e8e5dc!important;border-radius:22px!important;background:linear-gradient(145deg,#fff,#fbfaf6)!important;box-shadow:0 9px 24px rgba(42,45,35,.075)!important}
+#looks .lookvisual{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important;width:100%!important}
+#looks .lookpiece{min-width:0!important;overflow:hidden!important;border:1px solid #ece9e1!important;border-radius:14px!important;padding:6px!important;background:#faf9f5!important;text-align:center!important}
+#looks .lookphoto{width:100%!important;height:104px!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;border-radius:10px!important;background:#f4f2ec!important}
+#looks .lookphoto img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important;padding:5px!important}
+#looks .lookpiece small{display:block!important;min-height:26px!important;margin:7px 1px 1px!important;font-size:9px!important;font-weight:700!important;line-height:1.3!important;overflow-wrap:anywhere!important}
+#looks .lookscore{display:flex!important;flex-direction:column!important;align-items:center!important;padding:7px 10px!important;border-radius:14px!important;background:#e9eee1!important;color:#45543a!important}
+#looks .lookscore b{font-size:19px!important}
+#looks .lookscore small{font-size:8px!important}
+#looks .lookfoot{display:flex!important;justify-content:space-between!important;gap:8px!important;margin-top:12px!important;padding-top:10px!important;border-top:1px solid #efede7!important;font-size:9px!important;color:#85877e!important}
+@media(max-width:360px){main.app>nav.nav{height:68px!important}.lookphoto{height:88px!important}}
+</style>
+
+<style id="stylemate-modal-home-polish">
+/* The add-item panel was missing its overlay/sheet layout: restore it as a real bottom sheet. */
+#modal{display:none!important;position:fixed!important;inset:0!important;z-index:10000!important;align-items:flex-end!important;justify-content:center!important;padding:0!important;background:rgba(28,32,25,.42)!important;backdrop-filter:blur(5px)!important;-webkit-backdrop-filter:blur(5px)!important;opacity:0!important;visibility:hidden!important;transition:opacity .22s ease,visibility .22s ease!important}
+#modal.show{display:flex!important;opacity:1!important;visibility:visible!important}
+#modal .sheet{position:relative!important;display:block!important;width:min(100%,520px)!important;max-height:min(88dvh,820px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;margin:0 auto!important;padding:28px 22px calc(28px + env(safe-area-inset-bottom,0px))!important;border:1px solid rgba(255,255,255,.8)!important;border-bottom:0!important;border-radius:30px 30px 0 0!important;background:linear-gradient(160deg,#fffefa 0%,#f7f6ef 100%)!important;box-shadow:0 -18px 60px rgba(30,35,25,.2)!important;animation:sheetUp .28s cubic-bezier(.2,.8,.2,1) both!important}
+#modal .sheet:before{content:"";position:sticky;display:block;width:42px;height:5px;margin:-13px auto 20px;border-radius:99px;background:#d9dbd0}
+#modal .close{position:absolute!important;top:17px!important;right:17px!important;width:38px!important;height:38px!important;border:1px solid #e7e7dd!important;border-radius:13px!important;background:#f4f5ee!important;color:#566149!important;font-size:24px!important;line-height:1!important;display:grid!important;place-items:center!important;box-shadow:0 3px 10px rgba(40,45,32,.06)!important}
+#modal .sheet h2{margin:5px 48px 6px 0!important;font:28px/1.1 Georgia,serif!important;letter-spacing:-.6px!important;color:#292e25!important}
+#modal .sheet>p{margin:0 0 20px!important;font-size:13px!important;line-height:1.5!important;color:#85877e!important}
+#itemForm{display:flex!important;flex-direction:column!important;gap:13px!important}
+#itemForm .upload{display:flex!important;flex-direction:column!important;gap:10px!important;padding:16px!important;border:1.5px dashed #cbd3bf!important;border-radius:19px!important;background:linear-gradient(145deg,#f0f3e9,#faf9f4)!important;color:#56634a!important}
+#itemForm .upload label{display:flex!important;align-items:center!important;justify-content:center!important;min-height:48px!important;padding:12px 14px!important;border:1px solid #dce3d3!important;border-radius:14px!important;background:#fff!important;color:#46543a!important;font-size:13px!important;font-weight:750!important;text-align:center!important;cursor:pointer!important;box-shadow:0 4px 12px rgba(40,48,32,.05)!important}
+#itemForm #photo{width:100%!important;max-width:100%!important;font-size:12px!important;color:#767b70!important}
+#itemForm #photo::file-selector-button{margin-right:9px!important;padding:9px 12px!important;border:0!important;border-radius:10px!important;background:#e7ecdf!important;color:#46543a!important;font-size:11px!important;font-weight:750!important}
+#itemForm #photoName{font-size:11px!important;line-height:1.4!important;color:#7c8176!important}
+#itemForm .preview{display:none;width:100%!important;max-height:190px!important;object-fit:contain!important;padding:8px!important;border-radius:14px!important;background:#fff!important;border:1px solid #e9e8df!important}
+#itemForm .field{display:flex!important;flex-direction:column!important;gap:7px!important;min-width:0!important;margin:0!important;padding:0!important}
+#itemForm .field label{font-size:11px!important;font-weight:750!important;letter-spacing:.25px!important;color:#626b58!important}
+#itemForm input:not([type=file]),#itemForm select{width:100%!important;min-width:0!important;height:48px!important;padding:0 13px!important;border:1px solid #e1e3d9!important;border-radius:14px!important;background:#fff!important;color:#30352c!important;font-size:14px!important;outline:none!important;box-shadow:0 3px 10px rgba(40,45,32,.035)!important}
+#itemForm input:focus,#itemForm select:focus{border-color:#9eac8d!important;box-shadow:0 0 0 3px #e8eddf!important}
+#itemForm .row{display:grid!important;grid-template-columns:1fr 1fr!important;gap:11px!important}
+#itemForm .save{width:100%!important;min-height:51px!important;margin-top:3px!important;border-radius:16px!important;font-size:13px!important}
+@keyframes sheetUp{from{transform:translateY(35px);opacity:.65}to{transform:translateY(0);opacity:1}}
+/* Match the home inspiration/combination entry card to the refined bottom navigation. */
+#home .hero{position:relative!important;isolation:isolate!important;overflow:hidden!important;margin:0 18px 23px!important;padding:25px 22px 22px!important;border:1px solid #dce3d2!important;border-radius:27px!important;background:linear-gradient(132deg,#e7eddf 0%,#f0f1e8 53%,#eee2dc 100%)!important;box-shadow:0 12px 28px rgba(48,57,39,.09)!important}
+#home .hero:before{content:"";position:absolute!important;z-index:-1!important;width:190px!important;height:190px!important;right:-65px!important;bottom:-95px!important;border-radius:50%!important;border:1px solid rgba(112,128,91,.16)!important;box-shadow:0 0 0 18px rgba(255,255,255,.16),0 0 0 38px rgba(255,255,255,.12)!important}
+#home .hero:after{right:14px!important;top:4px!important;font-size:92px!important;color:rgba(255,255,255,.48)!important;pointer-events:none!important}
+#home .hero .eyebrow{display:inline-flex!important;align-items:center!important;gap:7px!important;padding:7px 10px!important;border:1px solid rgba(112,128,91,.14)!important;border-radius:999px!important;background:rgba(255,255,255,.55)!important;font-size:9px!important;letter-spacing:1.25px!important}
+#home .hero h2{position:relative!important;z-index:1!important;max-width:265px!important;margin:15px 0 9px!important;font:29px/1.08 Georgia,serif!important;letter-spacing:-.55px!important;color:#30382a!important}
+#home .hero p{position:relative!important;z-index:1!important;max-width:255px!important;margin:0 0 17px!important;color:#707967!important;font-size:12px!important;line-height:1.65!important}
+#home .hero .primary{position:relative!important;z-index:2!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;min-height:47px!important;padding:0 17px!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:15px!important;background:linear-gradient(135deg,#30392b,#59694a)!important;color:#fff!important;font-size:12px!important;font-weight:750!important;box-shadow:0 7px 16px rgba(46,58,36,.2)!important}
+#home .hero .primary:after{content:"↗";font-size:15px!important}
+#looks .lookcontrols{margin:0 18px 18px!important;padding:20px!important;border:1px solid #e2e6da!important;border-radius:25px!important;background:linear-gradient(150deg,#fffefa 0%,#f0f3e9 100%)!important;box-shadow:0 12px 28px rgba(48,57,39,.08)!important}
+#looks .lookcontrols>.eyebrow{display:inline-flex!important;margin-bottom:15px!important;padding:7px 10px!important;border-radius:999px!important;background:#e8eddf!important;color:#627252!important;font-size:9px!important;letter-spacing:1.2px!important}
+#looks .lookcontrols .field{margin:0 0 13px!important}
+#looks .lookcontrols .field label{display:block!important;margin:0 0 7px!important;font-size:11px!important;font-weight:750!important;color:#5f6856!important}
+#looks .lookcontrols select{width:100%!important;height:49px!important;padding:0 14px!important;border:1px solid #e1e5da!important;border-radius:15px!important;background:#fff!important;color:#343a30!important;font-size:13px!important;font-weight:600!important;box-shadow:0 4px 12px rgba(40,45,32,.04)!important}
+#looks .lookcontrols .save{display:flex!important;align-items:center!important;justify-content:center!important;min-height:51px!important;margin:7px 0 0!important;border-radius:16px!important;background:linear-gradient(135deg,#30392b,#59694a)!important;box-shadow:0 8px 17px rgba(46,58,36,.17)!important;font-size:12px!important}
+#looks .lookcontrols .ai-note{margin:13px 2px 0!important;padding:11px 12px!important;border-radius:13px!important;background:rgba(255,255,255,.64)!important;color:#777e70!important;font-size:10px!important;line-height:1.55!important}
+@media(max-width:380px){#modal .sheet{padding:25px 16px calc(24px + env(safe-area-inset-bottom,0px))!important}#itemForm .row{gap:8px!important}#home .hero h2{font-size:27px!important}}
+</style>
+
+<style id="stylemate-home-profile-final">
+/* Home quick actions: tactile shortcut cards matching the fixed bottom tabs */
+#home .section:has(.tiles){margin:0 18px 26px!important;padding:19px 16px 17px!important;border:1px solid #e6e7dd!important;border-radius:25px!important;background:linear-gradient(150deg,#fffefa 0%,#f4f5ee 100%)!important;box-shadow:0 10px 26px rgba(43,50,35,.065)!important}
+#home .section:has(.tiles) .head{display:flex!important;align-items:center!important;justify-content:space-between!important;margin:0 2px 14px!important}
+#home .section:has(.tiles) .head h2{font:22px/1.1 Georgia,serif!important;letter-spacing:-.35px!important;color:#30382b!important}
+#home .section:has(.tiles) .head .muted{padding:6px 10px!important;border-radius:99px!important;background:#e9eee2!important;color:#69775a!important;font-size:10px!important;font-weight:750!important}
+#home .tiles{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important}
+#home .tile{position:relative!important;display:flex!important;min-width:0!important;min-height:126px!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-end!important;gap:6px!important;overflow:hidden!important;padding:13px 11px!important;border:1px solid #e5e8dd!important;border-radius:19px!important;background:linear-gradient(155deg,#fff 0%,#f0f3e9 100%)!important;color:#343b2e!important;text-align:left!important;box-shadow:0 5px 14px rgba(43,50,35,.055)!important;transition:transform .18s ease,box-shadow .18s ease!important}
+#home .tile:active{transform:scale(.97)!important;box-shadow:0 2px 7px rgba(43,50,35,.08)!important}
+#home .tile>span{display:grid!important;place-items:center!important;width:39px!important;height:39px!important;margin-bottom:auto!important;border-radius:13px!important;background:#e4eadb!important;color:#536346!important;font-size:20px!important;box-shadow:inset 0 0 0 1px rgba(100,119,80,.08)!important}
+#home .tile:nth-child(2)>span{background:#f2e8e1!important;color:#8a6757!important}
+#home .tile:nth-child(3)>span{background:#e5edf0!important;color:#5d7880!important}
+#home .tile b{display:block!important;font-size:11px!important;font-weight:800!important;line-height:1.2!important;letter-spacing:-.1px!important}
+#home .tile small{display:block!important;color:#858b7d!important;font-size:9px!important;line-height:1.25!important}
+#home .tile:after{content:"↗";position:absolute!important;top:12px!important;right:12px!important;color:#a2aa97!important;font-size:12px!important}
+#profile .intro{padding-bottom:19px!important}
+#profile .section{margin:0 18px 26px!important;padding:21px 18px!important;border:1px solid #e3e7dc!important;border-radius:26px!important;background:linear-gradient(155deg,#fffefa 0%,#f1f4eb 100%)!important;box-shadow:0 12px 28px rgba(43,50,35,.075)!important}
+#profile .field{display:flex!important;flex-direction:column!important;gap:8px!important;margin:0 0 17px!important}
+#profile .field label{display:flex!important;align-items:center!important;gap:8px!important;color:#59644f!important;font-size:11px!important;font-weight:800!important;letter-spacing:.25px!important}
+#profile .field label:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#9eae8d!important}
+#profile .field select,#profile .field input{width:100%!important;height:51px!important;padding:0 14px!important;border:1px solid #e0e5d9!important;border-radius:15px!important;background:#fff!important;color:#33392e!important;font-size:13px!important;font-weight:600!important;box-shadow:0 4px 13px rgba(40,45,32,.04)!important;outline:none!important}
+#profile .field select:focus,#profile .field input:focus{border-color:#a8b697!important;box-shadow:0 0 0 3px #e8eddf!important}
+#profile .save{width:100%!important;min-height:52px!important;margin-top:3px!important;border-radius:16px!important;background:linear-gradient(135deg,#30392b,#59694a)!important;box-shadow:0 8px 18px rgba(46,58,36,.17)!important;font-size:12px!important;font-weight:800!important}
+#profile .tiny{margin:16px 2px 0!important;padding:12px 13px!important;border:1px solid #e9e9df!important;border-radius:14px!important;background:rgba(255,255,255,.68)!important;color:#7b8175!important;font-size:10px!important;line-height:1.6!important}
+.score-detail{margin-top:10px!important;color:#87907d!important;font-size:9px!important;line-height:1.5!important;letter-spacing:.1px!important}
+.share-look{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:43px!important;margin-top:13px!important;border:1px solid #dfe5d7!important;border-radius:14px!important;background:#edf1e7!important;color:#526346!important;font-size:11px!important;font-weight:800!important}
+.share-look:active{transform:scale(.98)!important}
+.shared-overlay{position:fixed!important;inset:0!important;z-index:20000!important;display:flex!important;align-items:flex-end!important;justify-content:center!important;padding:0!important;background:rgba(25,30,23,.48)!important;backdrop-filter:blur(5px)!important}
+.shared-sheet{position:relative!important;width:min(100%,520px)!important;max-height:88dvh!important;overflow:auto!important;padding:30px 20px calc(25px + env(safe-area-inset-bottom,0px))!important;border-radius:29px 29px 0 0!important;background:#fffefa!important;box-shadow:0 -15px 45px #17200f30!important}
+.shared-sheet h2{margin:13px 50px 8px 0!important;font:27px Georgia,serif!important;color:#30382b!important}
+.shared-close{position:absolute!important;right:18px!important;top:17px!important;width:38px!important;height:38px!important;border:0!important;border-radius:13px!important;background:#edf1e7!important;color:#4f5c43!important;font-size:24px!important}
+.shared-score{display:inline-flex!important;padding:8px 12px!important;border-radius:12px!important;background:#e9eee1!important;color:#526346!important;font-size:12px!important;font-weight:800!important}
+.shared-items{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important;margin:18px 0!important}
+.shared-items article{min-width:0!important;padding:7px!important;border:1px solid #e9e8df!important;border-radius:15px!important;background:#faf9f5!important;text-align:center!important}
+.shared-items img,.shared-placeholder{display:grid!important;place-items:center!important;width:100%!important;height:105px!important;object-fit:contain!important;border-radius:10px!important;background:#f1f0e9!important}
+.shared-placeholder{font-size:25px!important;color:#889477!important}
+.shared-items b,.shared-items small{display:block!important;margin-top:7px!important;font-size:10px!important;line-height:1.3!important;color:#444b3d!important;overflow-wrap:anywhere!important}
+.shared-items small{font-size:9px!important;color:#85877e!important}
+.shared-sheet>p{font-size:11px!important;color:#85877e!important}
+.shared-sheet .save{width:100%!important;min-height:48px!important;border-radius:15px!important}
+@media(max-width:370px){#home .tile{min-height:116px!important;padding:10px 8px!important}#home .tile b{font-size:10px!important}#profile .section{padding:18px 14px!important}.shared-items img,.shared-placeholder{height:86px!important}}
+
+/* Refined remove control: compact floating pill, not a harsh X below the image */
+.item .info{position:relative!important;padding-right:42px!important}
+.item .del{position:absolute!important;top:9px!important;right:10px!important;width:29px!important;height:29px!important;display:grid!important;place-items:center!important;border:1px solid #e8e9df!important;border-radius:10px!important;background:linear-gradient(145deg,#fff,#f4f5ef)!important;color:#78816d!important;font-size:17px!important;font-weight:500!important;line-height:1!important;box-shadow:0 3px 9px rgba(38,45,31,.08)!important;transition:background .18s,color .18s,transform .18s!important}
+.item .del:before{content:"";position:absolute;width:12px;height:12px;border:1px solid #cbd2c1;border-radius:50%;opacity:.0}
+.item .del:active{transform:scale(.92)!important;background:#f5e9e5!important;color:#a45f53!important}
+
+/* Wardrobe card footer: product details and remove action share one balanced row */
+.item .info{padding:12px 13px 13px!important;background:linear-gradient(180deg,#fff 0%,#fdfcf9 100%)!important}
+.item-info-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;min-width:0!important}
+.item-title{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;gap:4px!important;min-width:0!important}
+.item-title b{display:block!important;min-width:0!important;color:#34392f!important;font-size:12px!important;font-weight:750!important;line-height:1.3!important;overflow-wrap:anywhere!important}
+.item-title small{display:block!important;margin:0!important;color:#858a7e!important;font-size:9px!important;line-height:1.35!important}
+.item .del{position:static!important;flex:0 0 30px!important;width:30px!important;height:30px!important;display:grid!important;place-items:center!important;padding:0!important;margin:0!important;border:1px solid #e8e9e1!important;border-radius:11px!important;background:#f6f7f2!important;color:#89917f!important;font-size:0!important;line-height:1!important;box-shadow:none!important;opacity:.9!important}
+.item .del span{display:block!important;font-family:Arial,sans-serif!important;font-size:19px!important;font-weight:400!important;line-height:1!important;transform:translateY(-1px)!important}
+.item .del:active{background:#f4e9e5!important;border-color:#ead5ce!important;color:#a36d60!important;transform:scale(.94)!important}
+.item .photo-credit{margin-top:8px!important;font-size:9px!important;opacity:.85!important}
+@media(max-width:360px){.item .info{padding:10px!important}.item .del{flex-basis:28px!important;width:28px!important;height:28px!important}}
+
+/* Delete control is visually attached to the garment photo, like a small photo tab. */
+.item .visual{position:relative!important;isolation:isolate!important}
+.item .visual .del{position:absolute!important;right:10px!important;bottom:10px!important;top:auto!important;z-index:5!important;width:32px!important;height:32px!important;display:grid!important;place-items:center!important;padding:0!important;margin:0!important;border:1px solid rgba(224,226,216,.9)!important;border-radius:12px!important;background:rgba(255,254,250,.94)!important;color:#68745a!important;font-size:0!important;line-height:1!important;box-shadow:0 4px 12px rgba(36,42,29,.13)!important;backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important;opacity:1!important;transition:transform .18s,background .18s!important}
+.item .visual .del span{display:block!important;font-family:Arial,sans-serif!important;font-size:20px!important;font-weight:400!important;line-height:1!important;transform:translateY(-1px)!important}
+.item .visual .del:active{transform:scale(.92)!important;background:#f4e9e5!important;color:#a36d60!important}
+@media(max-width:360px){.item .visual .del{right:8px!important;bottom:8px!important;width:29px!important;height:29px!important}}
+
+</style>
+<style id="stylemate-photo-attached-delete">
+/* Final override: the remove control is a tab physically attached to the photo frame. */
+.item{overflow:hidden!important}
+.item .visual{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:visible!important;
+  padding:8px 8px 0!important;
+  background:linear-gradient(145deg,#faf9f5,#f0eee7)!important;
+}
+.item .visual .garment{
+  position:relative!important;
+  z-index:1!important;
+  overflow:hidden!important;
+  border-radius:13px 13px 8px 8px!important;
+}
+.item .visual .swatch{z-index:2!important}
+.item .visual .del{
+  position:absolute!important;
+  z-index:4!important;
+  right:17px!important;
+  bottom:-1px!important;
+  top:auto!important;
+  width:43px!important;
+  height:31px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:0!important;
+  margin:0!important;
+  border:1px solid #e1e5d9!important;
+  border-bottom:0!important;
+  border-radius:13px 13px 0 0!important;
+  background:linear-gradient(180deg,#fffefa 0%,#f4f5ee 100%)!important;
+  color:#758268!important;
+  font-size:0!important;
+  line-height:1!important;
+  box-shadow:0 -3px 10px rgba(39,47,31,.07)!important;
+  opacity:1!important;
+}
+.item .visual .del:before{
+  content:""!important;
+  position:absolute!important;
+  width:7px!important;
+  height:7px!important;
+  left:-7px!important;
+  bottom:0!important;
+  border-radius:0 0 7px 0!important;
+  box-shadow:3px 3px 0 0 #fffefa!important;
+  opacity:1!important;
+}
+.item .visual .del span{
+  display:block!important;
+  font:400 19px/1 Arial,sans-serif!important;
+  transform:translateY(1px)!important;
+}
+.item .visual .del:active{
+  background:#edf1e7!important;
+  color:#536346!important;
+  transform:translateY(2px)!important;
+}
+.item .info{position:relative!important;padding:12px 13px 13px!important}
+.item .info .item-info-head{padding-right:42px!important;min-height:30px!important}
+@media(max-width:360px){
+  .item .visual .del{right:14px!important;width:39px!important;height:29px!important}
+  .item .info{padding:10px!important}
+}
+</style>
+<style id="stylemate-card-binding-fix">
+/* Keep every garment photo, details and delete control inside one independent card. */
+#homeItems.grid,#allItems.grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:start!important;align-content:start!important;grid-auto-flow:row!important;grid-auto-rows:max-content!important;gap:13px!important}
+#homeItems .item,#allItems .item{position:relative!important;display:flex!important;flex-direction:column!important;align-self:start!important;justify-self:stretch!important;width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;overflow:hidden!important}
+#homeItems .item>.visual,#allItems .item>.visual{position:relative!important;display:block!important;flex:0 0 auto!important;width:100%!important;height:auto!important;min-height:0!important}
+#homeItems .item>.visual>.garment,#allItems .item>.visual>.garment{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:156px!important;min-height:156px!important;overflow:hidden!important}
+#homeItems .item>.visual>.garment>img,#allItems .item>.visual>.garment>img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important;padding:8px!important}
+#homeItems .item>.info,#allItems .item>.info{position:relative!important;display:block!important;flex:0 0 auto!important;width:100%!important;min-width:0!important;height:auto!important;clear:both!important}
+#homeItems .item .visual .del,#allItems .item .visual .del{position:absolute!important;right:8px!important;bottom:-1px!important;top:auto!important;z-index:8!important}
+@media(max-width:360px){#homeItems .item>.visual>.garment,#allItems .item>.visual>.garment{height:132px!important;min-height:132px!important}}
+</style>
+<style id="stylemate-wardrobe-filter-polish">
+/* Wardrobe category filters */
+#wardrobe .section>.head{margin-bottom:12px!important}
+#wardrobe .filters{
+  display:flex!important;align-items:center!important;gap:8px!important;
+  width:100%!important;max-width:100%!important;box-sizing:border-box!important;
+  margin:0 0 17px!important;padding:5px 2px 11px!important;
+  overflow-x:auto!important;overflow-y:hidden!important;
+  overscroll-behavior-x:contain!important;scroll-snap-type:x proximity!important;
+  -webkit-overflow-scrolling:touch!important;scrollbar-width:none!important;
+  mask-image:linear-gradient(to right,#000 0%,#000 94%,transparent 100%);
+  -webkit-mask-image:linear-gradient(to right,#000 0%,#000 94%,transparent 100%);
+}
+#wardrobe .filters::-webkit-scrollbar{display:none!important}
+#wardrobe .filters button{
+  position:relative!important;display:inline-flex!important;flex:0 0 auto!important;
+  align-items:center!important;justify-content:center!important;gap:7px!important;
+  min-height:39px!important;padding:0 15px!important;margin:0!important;
+  border:1px solid #e7e7de!important;border-radius:14px!important;
+  background:linear-gradient(180deg,#fff 0%,#fafaf6 100%)!important;
+  color:#707568!important;font-family:inherit!important;font-size:11px!important;
+  font-weight:650!important;letter-spacing:.05px!important;white-space:nowrap!important;
+  box-shadow:0 2px 7px rgba(43,49,35,.045)!important;
+  scroll-snap-align:start!important;transition:background .18s,border-color .18s,color .18s,transform .18s,box-shadow .18s!important;
+  -webkit-tap-highlight-color:transparent!important;
+}
+#wardrobe .filters button:before{
+  content:"";display:block;width:6px;height:6px;flex:0 0 6px;
+  border-radius:50%;background:#c8cbbf;transition:background .18s,transform .18s!important;
+}
+#wardrobe .filters button.sel{
+  border-color:#35412f!important;
+  background:linear-gradient(135deg,#35412f 0%,#53634a 100%)!important;
+  color:#fff!important;box-shadow:0 5px 12px rgba(48,60,41,.2)!important;
+  font-weight:750!important;transform:translateY(-1px)!important;
+}
+#wardrobe .filters button.sel:before{background:#dce7ce!important;transform:scale(1.15)!important}
+#wardrobe .filters button:focus-visible{outline:3px solid rgba(111,132,91,.28)!important;outline-offset:2px!important}
+#wardrobe .filters button:active{transform:scale(.97)!important}
+@media(max-width:380px){
+  #wardrobe .filters{gap:7px!important;margin-bottom:14px!important}
+  #wardrobe .filters button{min-height:37px!important;padding:0 12px!important;font-size:10.5px!important;border-radius:13px!important}
+}
+</style>
+</head><body><main class="app">
+<header><div><div class="brand">style<span>mate</span></div><div class="tag">YOUR PERSONAL STYLE SPACE</div></div><div class="avatar">S</div></header>
+<section class="page active" id="home"><div class="intro"><div class="eyebrow">KİŞİSEL STİL ASİSTANIN</div><h1>Bugün ne<br>giymek istersin?</h1><p>Gardırobundan ilham al, kendi tarzını keşfet.</p></div>
+<div class="weather"><div class="weatherL"><div class="weatherIcon" id="wxicon">🌤️</div><div><small id="wxcity">İzmir · Canlı hava</small><strong id="temp">--°</strong><small id="wxdesc">Hava durumu yükleniyor…</small></div></div><button onclick="loadWeather()">Yenile ↻</button></div>
+<div class="hero"><div class="eyebrow">BUGÜNÜN İLHAM KÖŞESİ</div><h2>Dolabındaki parçalarla yeni bir hikâye.</h2><p>Hava durumuna ve gardırobuna göre hazırlanmış kombin fikirlerini keşfet.</p><button class="primary" onclick="recommend()">Kombinlerimi gör →</button></div>
+<div class="section"><div class="head"><h2>Hızlı erişim</h2><span class="muted">Keşfet</span></div><div class="tiles"><button class="tile" onclick="showPage('wardrobe')"><span>🧥</span><b>Gardırobum</b><small id="countTile">0 parça</small></button><button class="tile" onclick="recommend()"><span>✨</span><b>Kombinler</b><small>3 stil fikri</small></button><button class="tile" onclick="loadWeather()"><span>🌤️</span><b>İzmir havası</b><small>Canlı güncelle</small></button></div></div>
+<div class="section"><div class="head"><h2>Gardırobundan</h2><button class="ghost" onclick="showPage('wardrobe')">Tümünü gör →</button></div><div class="grid" id="homeItems"></div></div></section>
+<section class="page" id="wardrobe"><div class="intro"><div class="eyebrow">DİJİTAL DOLABIN</div><h1>Gardırobum</h1><p>Örnek parçalar eklendi. Kendi kıyafetlerini de ekleyebilirsin.</p></div><div class="section"><div class="head"><h2>Tüm parçalar</h2><span class="muted" id="countAll"></span></div><div class="filters" id="filters"></div><div class="grid" id="allItems"></div></div><button class="fab" aria-label="Yeni kıyafet ekle" title="Yeni parça ekle" onclick="openModal()">＋</button></section>
+<section class="page" id="looks"><div class="intro"><div class="eyebrow">STİL STÜDYOSU</div><h1>Kombin tasarımları</h1><p>Örnek gardırobundaki parçalarla hazırlanmış stil panosu.</p></div><div class="section"><div class="head"><h2>Lookbook</h2><button class="ghost" onclick="recommend()">Yenile ↻</button></div></div><div class="lookcontrols"><div class="eyebrow">AKILLI KOMBİN OLUŞTURUCU</div><div class="field"><label>Nereye gidiyorsun?</label><select id="occasion"><option value="Günlük">Günlük</option><option value="İş / Ofis">İş / Ofis</option><option value="Akşam">Akşam</option><option value="Spor">Spor</option><option value="Özel gün">Özel gün</option></select></div><div class="field"><label>Nasıl görünmek istiyorsun?</label><select id="lookMood"><option value="Tercihlerime göre">Tercihlerime göre</option><option value="Minimal">Minimal</option><option value="Casual">Casual</option><option value="Classic">Classic</option><option value="Sporty">Sporty</option><option value="Elegant">Elegant</option></select></div><button class="save" onclick="recommend()">✨ Gardırobumdan kombin oluştur</button><p class="ai-note">Kombin motoru gardırobundaki kategori, renk, stil, mevsim ve hava verilerini puanlar. Bu sürüm harici bir üretken AI servisine bağlı değildir; sonuçlar cihazında hesaplanır.</p></div><div class="section"><div id="looksList"></div></div></section>
+<section class="page" id="profile"><div class="intro"><div class="eyebrow">TERCİHLERİN</div><h1>Stil profilim</h1><p>Tercihlerini kaydet, stilini tanımla.</p></div><div class="section"><div class="field"><label>En sevdiğin stil</label><select id="stylePref"><option>Minimal</option><option>Casual</option><option>Classic</option><option>Sporty</option><option>Elegant</option><option>Bohemian</option><option>Streetwear</option></select></div><div class="field"><label>Sevdiğin renkler</label><input id="colorPref" placeholder="Siyah, bej, toprak tonları…"></div><div class="field"><label>Kombinlerinde önceliğin</label><select id="priority"><option>Rahatlık</option><option>Şıklık</option><option>Renk uyumu</option><option>Trend görünüm</option></select></div><button class="save" onclick="savePrefs()">Tercihlerimi kaydet</button><p class="tiny" style="margin-top:16px">Bu demo verileri bu tarayıcıda saklar. Henüz çevrim içi hesap veya cihazlar arası senkronizasyon bulunmuyor.</p></div></section>
+<nav class="nav" aria-label="Ana navigasyon"><button class="active" data-page="home" onclick="showPage('home')"><span>⌂</span>Ana sayfa</button><button data-page="wardrobe" onclick="showPage('wardrobe')"><span>▦</span>Gardırop</button><button data-page="looks" onclick="showPage('looks')"><span>✧</span>Kombinler</button><button data-page="profile" onclick="showPage('profile')"><span>♡</span>Profil</button></nav></main>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet"><button class="close" onclick="closeModal()">×</button><h2>Yeni parça ekle</h2><p>Kıyafetini gardırobuna ekle.</p><form id="itemForm"><div class="upload"><label for="photo">＋ Kıyafetin fotoğrafını seç / kamerayla çek</label><input id="photo" type="file" accept="image/*" capture="environment"><img id="photoPreview" class="preview" alt="Seçilen kıyafet önizlemesi"><div id="photoName">Fotoğraf seçtiğinde burada önizlenir.</div></div><div class="field"><label>Ürün adı</label><input id="name" required placeholder="Örn. Bej oversize blazer"></div><div class="row"><div class="field"><label>Kategori</label><select id="category"><option value="top">Üst giyim</option><option value="bottom">Alt giyim</option><option value="dress">Elbise / Tulum</option><option value="shoes">Ayakkabı</option><option value="outer">Dış giyim</option><option value="accessory">Aksesuar</option></select></div><div class="field"><label>Renk</label><input id="color" placeholder="Bej"></div></div><div class="row"><div class="field"><label>Mevsim</label><select id="season"><option>İlkbahar</option><option>Yaz</option><option>Sonbahar</option><option>Kış</option><option>Tüm mevsimler</option></select></div><div class="field"><label>Stil</label><select id="style"><option>Casual</option><option>Minimal</option><option>Classic</option><option>Sporty</option><option>Elegant</option><option>Streetwear</option></select></div></div><button class="save" type="submit">Gardıroba ekle</button></form></div></div><div class="toast" id="toast"></div>
+<script>
+const seed=[
+{id:'s1',name:'Kırmızı tayt',category:'bottom',color:'Kırmızı',hex:'#c83e45',season:'Tüm mevsimler',style:'Sporty',emoji:'👖',photo:'https://lsco.scene7.com/is/image/lsco/A37540000-alt1-pdp-lse?fit=crop%2C1&fmt=jpeg&hei=1800&op_usm=1.25%2C0.6%2C8&qlt=70&resMode=bisharp&wid=2000',source:'https://www.levi.com/HU/en/clothing/women/levis-gold-tab-anywear-legging/p/A37540000'},
+{id:'s2',name:'Mavi kot pantolon',category:'bottom',color:'Denim mavisi',hex:'#55799c',season:'Tüm mevsimler',style:'Casual',emoji:'👖',photo:'https://images.unsplash.com/photo-1624378441864-6eda7eac51cb?auto=format&fit=crop&w=700&q=80',source:'https://unsplash.com/photos/blue-denim-jeans-on-white-textile-5NPId7L1_p4'},
+{id:'s3',name:'Beyaz bluz',category:'top',color:'Beyaz',hex:'#f4f1e9',season:'İlkbahar',style:'Classic',emoji:'👚',photo:'https://pencilone.com/cdn/shop/files/Women_sflatlayclothingphotography_17_large.jpg?v=1706209571',source:'https://pencilone.com/products/flat-lay-clothing-photography'},
+{id:'s4',name:'Siyah kazak',category:'top',color:'Siyah',hex:'#292929',season:'Kış',style:'Minimal',emoji:'🧶',photo:'https://www.fouramsterdam.com/cdn/shop/files/20_061020.png?v=1719572417&width=900',source:'https://www.fouramsterdam.com/collections/sweaters'},
+{id:'s5',name:'Krem triko',category:'top',color:'Krem',hex:'#d8c8a9',season:'Sonbahar',style:'Minimal',emoji:'🧶',photo:'https://cdn.myikas.com/images/eb6bf996-ccfe-479c-826b-9eee5fa0da0a/f4e51933-9549-49dd-bf16-8e6b864e81bd/image_1080.jpg',source:'https://36clothings.com/basic-sade-4'},
+{id:'s6',name:'Pembe triko',category:'top',color:'Pembe',hex:'#d99ba9',season:'Sonbahar',style:'Casual',emoji:'🧶',photo:'https://cdn.shopify.com/s/files/1/0439/2016/2981/files/WilliamCrabtreeDuskyPink2PlyCashmereCrewNeck1_f1be7a59-89a1-4052-9adb-a667a09cc73e.jpg?v=1712224386',source:'https://www.williamcrabtree.co.uk/products/dusky-pink-2-ply-cashmere-crew-neck'},
+{id:'s7',name:'Yeşil triko',category:'top',color:'Yeşil',hex:'#71866b',season:'Sonbahar',style:'Casual',emoji:'🧶',photo:'https://static.wixstatic.com/media/9892d4_12d345f4250a466ab3d591995a9c814c~mv2.jpg/v1/fill/w_980%2Ch_980%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/9892d4_12d345f4250a466ab3d591995a9c814c~mv2.jpg',source:'https://www.mounten.jp/複製-goods'},
+{id:'s8',name:'Mavi triko',category:'top',color:'Mavi',hex:'#799bb8',season:'Sonbahar',style:'Casual',emoji:'🧶',photo:'https://baseec-img-mng.akamaized.net/images/item/origin/e45095bbd87fb90c0df9bea752f4e4d8.jpg?imformat=generic',source:'https://official.gozeshop.jp/items/125497968'},
+{id:'s9',name:'Beyaz sneaker',category:'shoes',color:'Beyaz',hex:'#f4f1e9',season:'Tüm mevsimler',style:'Casual',emoji:'👟',photo:'https://image.hm.com/assets/hm/1b/35/1b35fc7332fdc8f7e57d113986cd8a8547bdbdaf.jpg?imwidth=900',source:'https://www2.hm.com/en_hk/productpage.1103902002.html'},
+{id:'s10',name:'Siyah bot',category:'shoes',color:'Siyah',hex:'#292929',season:'Sonbahar',style:'Classic',emoji:'🥾',photo:'https://images.unsplash.com/photo-1652168933207-a4284e52ca21?auto=format&fit=crop&w=700&q=80',source:'https://unsplash.com/photos/a-pair-of-black-boots-NVXLumijg5A'}
+];
+let items=JSON.parse(localStorage.getItem('sm_items')||'null');
+if(!items){items=seed.map(x=>({...x}));localStorage.setItem('sm_items',JSON.stringify(items))}
+else{for(const s of seed){let existing=items.find(x=>x.id===s.id||x.name.toLocaleLowerCase('tr')===s.name.toLocaleLowerCase('tr'));if(!existing)items.push({...s});else{if(existing.id&&String(existing.id).startsWith('s')&&(!existing.photo||String(existing.photo).includes('images.unsplash.com')||String(existing.source||'').includes('unsplash.com'))){existing.photo=s.photo;existing.source=s.source}}}localStorage.setItem('sm_items',JSON.stringify(items))}
+let photoData='',activeFilter='Tümü';
+const catLabel={top:'Üst giyim',bottom:'Alt giyim',dress:'Elbise',shoes:'Ayakkabı',outer:'Dış giyim',accessory:'Aksesuar'};
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function persist(){try{localStorage.setItem('sm_items',JSON.stringify(items));render();recommend(false);return true}catch(e){toast('Depolama alanı dolu. Daha küçük bir fotoğraf seç.');return false}}
+function toast(t){let e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2100)}
+function visual(x){return '<div class="visual" data-item-id="'+esc(x.id)+'"><div class="garment">'+(x.photo?'<img src="'+x.photo+'" alt="'+esc(x.name)+'" loading="lazy">':(x.emoji||({top:'👚',bottom:'👖',dress:'👗',shoes:'👟',outer:'🧥',accessory:'👜'}[x.category]||'👚')) )+'</div><i class="swatch" style="background:'+(x.hex||'#aaa')+'"></i><button type="button" class="del" data-delete-id="'+esc(x.id)+'" aria-label="'+esc(x.name)+' parçasını sil" title="'+esc(x.name)+' parçasını sil"><span aria-hidden="true">×</span></button></div>'}
+function card(x){return '<article class="item" data-item-id="'+esc(x.id)+'">'+visual(x)+'<div class="info"><div class="item-info-head"><div class="item-title"><b>'+esc(x.name)+'</b><small>'+esc(x.color||'Renk belirtilmedi')+' · '+esc(catLabel[x.category]||x.category)+'</small></div></div>'+(x.source?'<a class="photo-credit" href="'+x.source+'" target="_blank" rel="noopener">Görsel kaynağı ↗</a>':'')+'</div></article>'}
+function render(){document.getElementById('countTile').textContent=items.length+' parça';document.getElementById('countAll').textContent=items.length+' parça';document.getElementById('homeItems').innerHTML=items.length?items.slice(0,2).map(card).join(''):'<div class="empty">Gardırobun boş. Gardırop sekmesinden parça ekle.</div>';let cats=['Tümü',...Object.values(catLabel)];document.getElementById('filters').innerHTML=cats.map(c=>'<button class="'+(activeFilter===c?'sel':'')+'" onclick="setFilter(\''+c+'\')">'+c+'</button>').join('');let shown=activeFilter==='Tümü'?items:items.filter(x=>catLabel[x.category]===activeFilter);document.getElementById('allItems').innerHTML=shown.length?shown.map(card).join(''):'<div class="empty">Bu kategoride henüz parça yok.</div>'}
+function setFilter(c){activeFilter=c;render()}
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(p).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));document.querySelector('.fab').style.display=p==='wardrobe'?'block':'none';if(p==='wardrobe'||p==='home')render();if(p==='looks'&&!document.getElementById('looksList').innerHTML)recommend()}
+function openModal(){document.getElementById('modal').classList.add('show')}function closeModal(){document.getElementById('modal').classList.remove('show')}
+document.getElementById('photo').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){toast('Lütfen bir fotoğraf seç.');return}let reader=new FileReader();reader.onload=()=>{let img=new Image();img.onload=()=>{let max=720,scale=Math.min(1,max/Math.max(img.width,img.height)),canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);photoData=canvas.toDataURL('image/jpeg',.65);let p=document.getElementById('photoPreview');p.src=photoData;p.style.display='block';document.getElementById('photoName').textContent='Fotoğraf hazır · '+canvas.width+'×'+canvas.height+' px ✓'};img.src=reader.result};reader.readAsDataURL(f)});
+document.getElementById('itemForm').addEventListener('submit',e=>{e.preventDefault();let name=document.getElementById('name').value,cat=document.getElementById('category').value,col=document.getElementById('color').value;items.unshift({id:Date.now().toString(),name,category:cat,color:col,hex:colorHex(col),season:document.getElementById('season').value,style:document.getElementById('style').value,photo:photoData,emoji:({top:'👚',bottom:'👖',dress:'👗',shoes:'👟',outer:'🧥',accessory:'👜'}[cat])});if(!persist()){items.shift();return}e.target.reset();photoData='';document.getElementById('photoPreview').removeAttribute('src');document.getElementById('photoPreview').style.display='none';document.getElementById('photoName').textContent='Fotoğraf seçtiğinde burada önizlenir.';closeModal();toast('Parça gardırobuna eklendi')});
+function colorHex(c){let s=(c||'').toLowerCase();return s.includes('kırmızı')?'#c83e45':s.includes('siyah')?'#292929':s.includes('beyaz')?'#f4f1e9':s.includes('mavi')?'#55799c':s.includes('yeşil')?'#71866b':s.includes('pembe')?'#d99ba9':s.includes('bej')||s.includes('krem')?'#d8c8a9':'#aaa'}
+function removeItem(id){const target=String(id);const before=items.length;items=items.filter(x=>String(x.id)!==target);if(items.length===before)return;persist();toast('Parça silindi')}
+document.addEventListener('click',e=>{const btn=e.target.closest('button[data-delete-id]');if(!btn)return;e.preventDefault();e.stopPropagation();removeItem(btn.getAttribute('data-delete-id'))});
+function find(name){return items.find(x=>x.name===name)}
+
+function makeLook(title,desc,xs,score,tag,index,parts){if(!xs.length)return '';return '<article class="look"><div class="looktop"><span class="looktag">'+tag+'</span><span class="lookscore"><b>'+score+'</b><small>/100 UYUM</small></span></div><h3>'+esc(title)+'</h3><p>'+esc(desc)+'</p><div class="lookvisual">'+xs.map(x=>'<div class="lookpiece">'+(x.photo?'<div class="lookphoto"><img src="'+x.photo+'" alt="'+esc(x.name)+'" loading="lazy"></div>':'<div class="lookphoto"><span>'+(x.emoji||'👚')+'</span></div>')+'<small>'+esc(x.name)+'</small></div>').join('')+'</div><div class="score-detail">Renk '+parts.renk+' · Stil '+parts.stil+' · Mevsim '+parts.mevsim+' · Ortam '+parts.ortam+' · Tercih '+parts.tercih+'</div><div class="lookfoot"><span>✦ '+xs.length+' parça</span><span>'+xs.map(x=>esc(x.color||'')).filter(Boolean).join(' · ')+'</span></div><button class="share-look" onclick="shareOutfit('+index+')">↗ Kombini paylaş</button></article>'}
+function norm(s){return String(s||'').toLocaleLowerCase('tr')}
+function colorGroup(s){s=norm(s);if(/beyaz|krem|bej|gri|siyah|kahve/.test(s))return 'neutral';if(/mavi|lacivert|yeşil/.test(s))return 'cool';if(/kırmızı|pembe|turuncu|sarı/.test(s))return 'warm';return 'other'}
+function outfitScore(xs,occasion,mood){
+ let parts={renk:0,stil:0,mevsim:0,ortam:0,tercih:0,parca:0}, groups=xs.map(x=>colorGroup(x.color)), temp=Number.isFinite(window.currentTemp)?window.currentTemp:null;
+ const unique=new Set(groups).size;
+ // Continuous scoring: reward a coherent palette while penalizing unrelated color groups.
+ parts.renk=unique===1?24:unique===2?22:unique===3?16:11;
+ if(groups.includes('neutral'))parts.renk=Math.min(25,parts.renk+2);
+ const prefStyle=localStorage.getItem('sm_style')||'Minimal';
+ const wanted=mood==='Tercihlerime göre'?prefStyle:mood;
+ const styleMatches=xs.filter(x=>x.style===wanted).length;
+ const styleAffinity=xs.length?styleMatches/xs.length:0;
+ parts.stil=Math.round(25*styleAffinity);
+ // Seasonal relevance reacts immediately to the latest weather temperature.
+ const seasonPenalty=xs.reduce((n,x)=>n+((temp!==null&&x.season==='Kış'&&temp>23)||(temp!==null&&x.season==='Yaz'&&temp<12)?1:0),0);
+ parts.mevsim=Math.max(3,20-seasonPenalty*7);
+ const rules={
+  'Spor':x=>x.style==='Sporty'||x.category==='shoes'&&/sneaker|spor/i.test(x.name),
+  'İş / Ofis':x=>['Classic','Minimal','Elegant'].includes(x.style),
+  'Akşam':x=>['Elegant','Classic'].includes(x.style),
+  'Özel gün':x=>x.category==='dress'||x.style==='Elegant',
+  'Günlük':x=>['Casual','Minimal','Classic','Sporty'].includes(x.style)
+ };
+ const matches=xs.filter(x=>(rules[occasion]||rules['Günlük'])(x)).length;
+ parts.ortam=Math.round(15*matches/Math.max(1,xs.length));
+ const colors=norm(localStorage.getItem('sm_colors')||'').split(/[,،]/).map(x=>x.trim()).filter(Boolean);
+ const hits=xs.filter(x=>colors.some(c=>norm(x.color).includes(c))).length;
+ parts.tercih=colors.length?Math.round(10*hits/Math.max(1,xs.length)):7;
+ const cats=new Set(xs.map(x=>x.category));
+ const complete=cats.has('dress')&&cats.has('shoes') || cats.has('top')&&cats.has('bottom')&&cats.has('shoes');
+ parts.parca=complete?10:cats.has('top')&&cats.has('bottom')?7:4;
+ // Apply the selected priority as a live modifier rather than a static label.
+ const priority=localStorage.getItem('sm_priority')||'Rahatlık';
+ let modifier=0;
+ if(priority==='Rahatlık'&&xs.some(x=>['Casual','Sporty'].includes(x.style)))modifier=3;
+ if(priority==='Şıklık'&&xs.some(x=>['Elegant','Classic'].includes(x.style)))modifier=3;
+ if(priority==='Renk uyumu'&&parts.renk>=22)modifier=3;
+ if(priority==='Trend görünüm'&&xs.some(x=>['Streetwear','Sporty'].includes(x.style)))modifier=3;
+ const raw=parts.renk+parts.stil+parts.mevsim+parts.ortam+parts.tercih+parts.parca+modifier;
+ return {score:Math.max(25,Math.min(100,Math.round(raw))),parts};
+}
+function recommend(openPage=true){
+ let tops=items.filter(x=>x.category==='top'),bottoms=items.filter(x=>x.category==='bottom'),dresses=items.filter(x=>x.category==='dress'),shoes=items.filter(x=>x.category==='shoes'),outers=items.filter(x=>x.category==='outer'),occasion=document.getElementById('occasion')?.value||'Günlük',mood=document.getElementById('lookMood')?.value||'Tercihlerime göre',candidates=[];
+ for(const b of bottoms)for(const t of tops)for(const sh of shoes){let xs=[t,b,sh];if(outers.length&&Number(window.currentTemp)<17)xs.push(outers[0]);candidates.push(xs)}
+ for(const d of dresses)for(const sh of shoes)candidates.push([d,sh,...(outers.length&&Number(window.currentTemp)<17?[outers[0]]:[])]);
+ let seen=new Set();candidates=candidates.filter(xs=>{let k=xs.map(x=>x.id).sort().join('|');if(seen.has(k))return false;seen.add(k);return true}).map(xs=>({xs,...outfitScore(xs,occasion,mood)})).sort((a,b)=>b.score-a.score);
+ window.currentOutfits=candidates.slice(0,3);
+ let html=window.currentOutfits.map((o,i)=>makeLook(['En uyumlu seçim','Alternatif stil','Farklı bir dokunuş'][i],occasion+' · Renk, stil, mevsim ve kullanım amacı birlikte değerlendirildi.',o.xs,o.score,'ÖNERİ 0'+(i+1)+' · '+occasion.toLocaleUpperCase('tr'),i,o.parts)).join('');
+ document.getElementById('looksList').innerHTML=html||'<div class="empty">Kombin oluşturmak için gardırobunda en az bir üst, bir alt ve bir ayakkabı olmalı.</div>';
+ if(openPage)showPage('looks');
+}
+function savePrefs(){localStorage.setItem('sm_style',document.getElementById('stylePref').value);localStorage.setItem('sm_colors',document.getElementById('colorPref').value);localStorage.setItem('sm_priority',document.getElementById('priority').value);toast('Stil tercihlerin kaydedildi');recommend(false)}
+
+async function shareOutfit(index){
+ const o=(window.currentOutfits||[])[index];if(!o)return;
+ const payload={title:'StyleMate kombinim',score:o.score,items:o.xs.map(x=>({name:x.name,color:x.color,category:catLabel[x.category]||x.category,photo:(x.photo&&/^https?:/.test(x.photo))?x.photo:null}))};
+ const url=location.href.split('#')[0]+'#shared='+encodeURIComponent(JSON.stringify(payload));
+ const text='StyleMate kombinim · '+o.score+'/100 uyum\n'+o.xs.map(x=>x.name+' ('+(x.color||'')+')').join(' · ');
+ try{
+  if(navigator.share){
+   let files=[];for(let i=0;i<o.xs.length;i++){let x=o.xs[i];if(x.photo&&x.photo.startsWith('data:')){try{let blob=await (await fetch(x.photo)).blob();files.push(new File([blob],(x.name||'kiyafet')+'.jpg',{type:blob.type||'image/jpeg'}))}catch(e){}}}
+   if(files.length&&navigator.canShare&&navigator.canShare({files}))await navigator.share({title:'StyleMate kombinim',text,url,files});
+   else await navigator.share({title:'StyleMate kombinim',text,url});
+  }else if(navigator.clipboard){await navigator.clipboard.writeText(url);toast('Paylaşım bağlantısı kopyalandı')}
+  else{prompt('Kombin bağlantısını kopyala:',url)}
+ }catch(e){if(e.name!=='AbortError')toast('Paylaşım açılamadı; tekrar deneyin.')}
+}
+function showSharedOutfit(){
+ const raw=new URLSearchParams(location.hash.slice(1)).get('shared');if(!raw)return;
+ try{const d=JSON.parse(raw),box=document.createElement('div');box.className='shared-overlay';box.innerHTML='<div class="shared-sheet"><button class="shared-close" onclick="this.closest(\'.shared-overlay\').remove();history.replaceState(null,\'\',location.pathname+location.search)">×</button><span class="eyebrow">STYLEMATE · PAYLAŞILAN KOMBİN</span><h2>'+esc(d.title||'Kombin önerisi')+'</h2><div class="shared-score">'+Number(d.score||0)+'/100 UYUM</div><div class="shared-items">'+(d.items||[]).map(x=>'<article>'+(x.photo?'<img src="'+x.photo+'" alt="">':'<div class="shared-placeholder">✧</div>')+'<b>'+esc(x.name)+'</b><small>'+esc(x.color||'')+' · '+esc(x.category||'')+'</small></article>').join('')+'</div><p>Bu kombin StyleMate ile oluşturuldu.</p><button class="save" onclick="this.closest(\'.shared-overlay\').remove();history.replaceState(null,\'\',location.pathname+location.search)">Kapat</button></div>';document.body.appendChild(box)}catch(e){}
+}
+
+const izmir={lat:38.4237,lon:27.1428};
+function weatherText(code){if(code===0)return ['☀️','Açık'];if(code<=2)return ['🌤️','Az bulutlu'];if(code===3)return ['☁️','Kapalı'];if(code<50)return ['🌫️','Sisli'];if(code<60)return ['🌦️','Çisenti'];if(code<70)return ['🌧️','Yağmurlu'];if(code<80)return ['🌨️','Karlı'];if(code<90)return ['🌧️','Sağanak'];return ['⛈️','Fırtınalı']}
+async function loadWeather(){let dsc=document.getElementById('wxdesc');dsc.textContent='İzmir verisi güncelleniyor…';try{let url='https://api.open-meteo.com/v1/forecast?latitude='+izmir.lat+'&longitude='+izmir.lon+'&current=temperature_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,relative_humidity_2m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FIstanbul';let res=await fetch(url,{cache:'no-store'});if(!res.ok)throw Error('weather');let d=await res.json(),c=d.current,w=weatherText(c.weather_code);document.getElementById('wxicon').textContent=w[0];document.getElementById('wxcity').textContent='İzmir · Canlı hava';document.getElementById('temp').textContent=Math.round(c.temperature_2m)+'°';window.currentTemp=c.temperature_2m;recommend(false);dsc.textContent=w[1]+' · Hissedilen '+Math.round(c.apparent_temperature)+'° · Rüzgâr '+Math.round(c.wind_speed_10m)+' km/sa';let stamp=new Date(c.time).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});document.getElementById('wxcity').textContent='İzmir · '+stamp+' güncellemesi';}catch(e){dsc.textContent='Hava durumu alınamadı. Yeniden deneyin.'}}
+render();loadWeather();setInterval(loadWeather,15*60*1000);document.getElementById('occasion').addEventListener('change',()=>recommend(false));document.getElementById('lookMood').addEventListener('change',()=>recommend(false));document.getElementById('stylePref').addEventListener('change',()=>{localStorage.setItem('sm_style',document.getElementById('stylePref').value);recommend(false)});document.getElementById('colorPref').addEventListener('input',()=>{localStorage.setItem('sm_colors',document.getElementById('colorPref').value);recommend(false)});document.getElementById('priority').addEventListener('change',()=>{localStorage.setItem('sm_priority',document.getElementById('priority').value);recommend(false)});document.getElementById('occasion').addEventListener('input',()=>recommend(false));document.getElementById('lookMood').addEventListener('input',()=>recommend(false));window.addEventListener('storage',e=>{if(e.key==='sm_items'||e.key==='sm_style'||e.key==='sm_colors'||e.key==='sm_priority'){items=JSON.parse(localStorage.getItem('sm_items')||'[]');render();recommend(false)}});showSharedOutfit();document.getElementById('stylePref').value=localStorage.getItem('sm_style')||'Minimal';document.getElementById('colorPref').value=localStorage.getItem('sm_colors')||'';document.getElementById('priority').value=localStorage.getItem('sm_priority')||'Rahatlık';recommend(false);
+</script></body></html>
